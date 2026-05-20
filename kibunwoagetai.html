@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>KIMOCHI TRIP</title>
+  <link rel="stylesheet" href="css/kibunwoagetai.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="title">KIMOCHI TRIP</h1>
+    
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    
+      <nav class="nav" id="nav">
+        <ul class="menu-group">
+          <li class="menu-item"><a href="index.html#top">TOP</a></li>
+          <li class="menu-item"><a href="index.html#mood">きょうのあなたの気持ち</a></li>
+          <li class="menu-item"><a href="index.html#about">ABOUT</a></li>
+          <li class="menu-item"><a href="index.html#news">お知らせ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="result-page">
+
+      <!-- KV -->
+      <section class="result-hero">
+        <img src="images/kiiroihana.png" alt="菜の花">
+        <div class="result-message">
+          <p>「気分を上げたい」を選んだあなたへ</p>
+          <p>この旅先をご案内します。</p>
+        </div>
+      </section>
+    
+      <!-- ポイント -->
+      <section class="point-section">
+        <h2>選ばれた旅先のおすすめポイント</h2>
+    
+        <div class="point-cards">
+          <div class="point-card">
+            <img src="images/enerugissyu.png" alt="エネルギッシュ">
+            <h3>エネルギッシュな街を楽しむ</h3>
+            <p>活気ある場所で、<br>ポジティブな気持ちになれる体験。</p>
+          </div>
+    
+          <div class="point-card">
+            <img src="images/omoikirihasyagu.png" alt="思い切りはしゃぐ">
+            <h3>思い切りはしゃぐ時間</h3>
+            <p>日常を忘れて全力で楽しめるスポット。</p>
+          </div>
+        </div>
+      </section>
+    
+      <!-- スポット -->
+      <section class="spot-section">
+    
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>東京都　渋谷スクランブル交差点</h3>
+            <p>世界的にも有名な、<br>人の流れが交差する街の中心。<br>町のエネルギーに包まれて気分が自然と高まることでしょう。</p>
+          </div>
+          <img src="images/sukuranburu.png" alt="スクランブル交差点">
+        </div>
+        
+        <div class="spot-card reverse">
+          <img src="images/beppujigoku.png" alt="地獄谷">
+          <div class="spot-text">
+            <h3>大分県　別府地獄めぐり</h3>
+            <p>色とりどりの温泉を巡るユニークな観光体験。<br>非日常的な景色が好奇心とテンションを刺激してくれることでしょう。</p>
+          </div>
+        </div>
+        
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>山梨県　富士急ハイランド</h3>
+            <p>絶叫アトラクションが揃う<br>人気遊園地。<br>スリル体験が一瞬で気分をリフレッシュしてくれることでしょう。</p>
+          </div>
+          <img src="images/hujikyuu.png" alt="富士急">
+        </div>
+
+      </section>
+    
+      <!-- TOPボタン -->
+      <div class="back-top">
+        <a href="index.html">TOP →</a>
+      </div>
+    
+    </main>
+
+    <footer class="footer">
+
+      <div class="footer-top">
+        <h2 class="footer-logo">KIMOCHI TRIP</h2>
+    
+        <div class="footer-info">
+          <p><span>Tel</span> 000-0000-0000</p>
+          <p><span>Mail</span> <a href="contact.html">メールでのお問い合わせ</a></p>
+          <p><span>Address</span> 〒069-0813 北海道江別市野幌町</p>
+        </div>
+      </div>
+    
+      <ul class="footer-nav">
+        <li><a href="index.html#top">TOP</a></li>
+        <li><a href="index.html#mood">あなたのきょうの気持ち</a></li>
+        <li><a href="index.html#about">ABOUT</a></li>
+        <li><a href="index.html#news">お知らせ</a></li>
+      </ul>
+    
+    </footer>
+
+    <script>
+      history.scrollRestoration = "manual";
+    
+      if (!location.hash) {
+        window.scrollTo(0, 0);
+      }
+    
+      const spots = document.querySelectorAll('.spot-card');
+    
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      });
+    
+      spots.forEach(spot => {
+        observer.observe(spot);
+      });
+    
+      /* ハンバーガーメニュー */
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+      const navLinks = document.querySelectorAll('.menu-item a');
+    
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+    
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+    
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>KIMOCHI TRIP</title>
+  <link rel="stylesheet" href="css/tanosimitai.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="title">KIMOCHI TRIP</h1>
+    
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    
+      <nav class="nav" id="nav">
+        <ul class="menu-group">
+          <li class="menu-item"><a href="index.html#top">TOP</a></li>
+          <li class="menu-item"><a href="index.html#mood">きょうのあなたの気持ち</a></li>
+          <li class="menu-item"><a href="index.html#about">ABOUT</a></li>
+          <li class="menu-item"><a href="index.html#news">お知らせ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="result-page">
+
+      <!-- KV -->
+      <section class="result-hero">
+        <img src="images/sakura.png" alt="桜">
+        <div class="result-message">
+          <p>「楽しみたい」を選んだあなたへ</p>
+          <p>この旅先をご案内します。</p>
+        </div>
+      </section>
+    
+      <!-- ポイント -->
+      <section class="point-section">
+        <h2>選ばれた旅先のおすすめポイント</h2>
+    
+        <div class="point-cards">
+          <div class="point-card">
+            <img src="images/arukudakedewakuwaku.png" alt="わくわく">
+            <h3>歩くだけでワクワク</h3>
+            <p>食べ歩きや街歩きなど、<br>次々に楽しい発見が続くスポット。</p>
+          </div>
+    
+          <div class="point-card">
+            <img src="images/nigiyaka.png" alt="にぎやか">
+            <h3>にぎやかな空気を味わう</h3>
+            <p>人の活気や街のエネルギーを感じながら<br>過ごせる観光地。</p>
+          </div>
+        </div>
+      </section>
+    
+      <!-- スポット -->
+      <section class="spot-section">
+    
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>大阪府　道頓堀</h3>
+            <p>グルメとネオンが集まる、<br>大阪を代表とするにぎやかな街<br>歩くだけでワクワクが続き、<br>自然と笑顔になれることでしょう。</p>
+          </div>
+          <img src="images/doutonbori.png" alt="道頓堀">
+        </div>
+        
+        <div class="spot-card reverse">
+          <img src="images/ikahoisikaidan.png" alt="伊香保石会談">
+          <div class="spot-text">
+            <h3>群馬県　伊香保石階段街</h3>
+            <p>石段沿いにお店や温泉が並ぶ<br>レトロな観光スポット。<br>食べ歩きや寄り道が続いて、<br>小さな楽しさが積み重なることでしょう。</p>
+          </div>
+        </div>
+        
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>長崎県　ハウステンボス</h3>
+            <p>ヨーロッパ風の街並みと<br>季節のイルミネーションが魅力。<br>非日常の景色がテーマパークのような高揚感をた生むことでしょう。</p>
+          </div>
+          <img src="images/hausutenbosu.png" alt="ハウステンボス">
+        </div>
+
+      </section>
+    
+      <!-- TOPボタン -->
+      <div class="back-top">
+        <a href="index.html">TOP →</a>
+      </div>
+    
+    </main>
+
+    <footer class="footer">
+
+      <div class="footer-top">
+        <h2 class="footer-logo">KIMOCHI TRIP</h2>
+    
+        <div class="footer-info">
+          <p><span>Tel</span> 000-0000-0000</p>
+          <p><span>Mail</span> <a href="contact.html">メールでのお問い合わせ</a></p>
+          <p><span>Address</span> 〒069-0813 北海道江別市野幌町</p>
+        </div>
+      </div>
+    
+      <ul class="footer-nav">
+        <li><a href="index.html#top">TOP</a></li>
+        <li><a href="index.html#mood">あなたのきょうの気持ち</a></li>
+        <li><a href="index.html#about">ABOUT</a></li>
+        <li><a href="index.html#news">お知らせ</a></li>
+      </ul>
+    
+    </footer>
+
+    <script>
+      history.scrollRestoration = "manual";
+    
+      if (!location.hash) {
+        window.scrollTo(0, 0);
+      }
+    
+      const spots = document.querySelectorAll('.spot-card');
+    
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      });
+    
+      spots.forEach(spot => {
+        observer.observe(spot);
+      });
+    
+      /* ハンバーガーメニュー */
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+      const navLinks = document.querySelectorAll('.menu-item a');
+    
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+    
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+    
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>KIMOCHI TRIP</title>
+  <link rel="stylesheet" href="css/iyasaretai.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="title">KIMOCHI TRIP</h1>
+    
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    
+      <nav class="nav" id="nav">
+        <ul class="menu-group">
+          <li class="menu-item"><a href="index.html#top">TOP</a></li>
+          <li class="menu-item"><a href="index.html#mood">きょうのあなたの気持ち</a></li>
+          <li class="menu-item"><a href="index.html#about">ABOUT</a></li>
+          <li class="menu-item"><a href="index.html#news">お知らせ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="result-page">
+
+      <!-- KV -->
+      <section class="result-hero">
+        <img src="images/iyasareta_top.png" alt="クローバー">
+        <div class="result-message">
+          <p>「癒されたい」を選んだあなたへ</p>
+          <p>この旅先をご案内します。</p>
+        </div>
+      </section>
+    
+      <!-- ポイント -->
+      <section class="point-section">
+        <h2>選ばれた旅先のおすすめポイント</h2>
+    
+        <div class="point-cards">
+          <div class="point-card">
+            <img src="images/kiyoraka.png" alt="清らか">
+            <h3>清らかな森林に包まれる</h3>
+            <p>マイナスイオンあふれる森や渓流で、心と体をゆっくり休められる場所。</p>
+          </div>
+    
+          <div class="point-card">
+            <img src="images/sizukanajikan.png" alt="静かな時間">
+            <h3>静かな時間に身をゆだねる</h3>
+            <p>人混みから離れ、何もしない贅沢を感じられる穏やかな空間。</p>
+          </div>
+        </div>
+      </section>
+    
+      <!-- スポット -->
+      <section class="spot-section">
+    
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>青森県　奥入瀬渓流</h3>
+            <p>清流と苔むした森が続く、<br>静かな自然散策路。</p>
+          </div>
+          <img src="images/oirasekeiryuu.png" alt="">
+        </div>
+        
+        <div class="spot-card reverse">
+          <img src="images/yonman.png" alt="">
+          <div class="spot-text">
+            <h3>群馬県　四万温泉</h3>
+            <p>昔ながらの温泉街で、<br>ゆったり流れる時間を楽しめる。</p>
+          </div>
+        </div>
+        
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>沖縄県　竹富島</h3>
+            <p>赤瓦の家並みと白い砂道が広がる<br>南国の小さな島。</p>
+          </div>
+          <img src="images/takesato.png" alt="">
+        </div>
+
+      </section>
+    
+      <!-- TOPボタン -->
+      <div class="back-top">
+        <a href="index.html">TOP →</a>
+      </div>
+    
+    </main>
+
+    <footer class="footer">
+
+      <div class="footer-top">
+        <h2 class="footer-logo">KIMOCHI TRIP</h2>
+    
+        <div class="footer-info">
+          <p><span>Tel</span> 000-0000-0000</p>
+          <p><span>Mail</span> <a href="contact.html">メールでのお問い合わせ</a></p>
+          <p><span>Address</span> 〒069-0813 北海道江別市野幌町</p>
+        </div>
+      </div>
+    
+      <ul class="footer-nav">
+        <li><a href="index.html#top">TOP</a></li>
+        <li><a href="index.html#mood">あなたのきょうの気持ち</a></li>
+        <li><a href="index.html#about">ABOUT</a></li>
+        <li><a href="index.html#news">お知らせ</a></li>
+      </ul>
+    
+    </footer>
+
+    <script>
+      history.scrollRestoration = "manual";
+    
+      if (!location.hash) {
+        window.scrollTo(0, 0);
+      }
+    
+      const spots = document.querySelectorAll('.spot-card');
+    
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      });
+    
+      spots.forEach(spot => {
+        observer.observe(spot);
+      });
+    
+      /* ハンバーガーメニュー */
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+      const navLinks = document.querySelectorAll('.menu-item a');
+    
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+    
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+    
+    </script>
+
+</body>
+</html>

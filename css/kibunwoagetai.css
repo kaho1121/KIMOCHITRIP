@@ -1,0 +1,1093 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 調整用スタイル */
+
+a {
+  text-decoration: none;
+}
+
+ul,
+li {
+  list-style: none;
+}
+
+
+main {
+  background-color: #f1f1f1;
+}
+
+
+.main {
+  margin: auto;
+}
+
+.footer {
+  background-color: #f6f6f6;
+  height: 200px;
+  display: flex;
+}
+
+.footer div {
+  margin: auto;
+}
+
+
+/* ヘッダー */
+
+/* ヘッダー全体 */
+.header {
+  position: fixed;              /* ← 固定 */
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  height: 80px;
+  padding: 0 40px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.8); /* ← 半透明 */
+  backdrop-filter: blur(10px);          /* ← ぼかし */
+
+  z-index: 1000; /* 前に出す */
+}
+
+/* ロゴ */
+.title {
+  font-size: 24px;
+  color: #4E4545;
+  letter-spacing: 2px;
+}
+
+/* メニュー */
+.menu-group {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+/* リンク */
+.menu-item a {
+  text-decoration: none;
+  color: #4E4545;
+  font-size: 14px;
+  position: relative;
+}
+
+/* ホバーで下線（おしゃれ） */
+.menu-item a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+
+  width: 0;
+  height: 1px;
+  background: #4E4545;
+
+  transition: 0.3s;
+}
+
+.menu-item a:hover::after {
+  width: 100%;
+}
+
+
+/* ハンバーガーメニュー */
+
+.header__hamburger {
+  width: 48px;
+  height: 100%;
+
+}
+
+.hamburger {
+  background-color: transparent;
+  border-color: transparent;
+  z-index: 9999;
+}
+
+@media screen and (min-width: 960px) {
+  .hamburger {
+    display: none;
+  }
+}
+
+/* ハンバーガーメニューの線 */
+.hamburger span {
+  width: 100%;
+  height: 1px;
+  background-color: #000;
+  transition: ease .4s;
+  display: block;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+
+.hamburger span:nth-child(2) {
+  margin: 8px 0;
+}
+
+.hamburger span:nth-child(3) {
+  top: 0;
+}
+
+
+/* ハンバーガーメニュークリック後のスタイル */
+.hero {
+  position: relative;
+  height: 100vh;
+}
+
+.hero {
+  margin-top: 80px; /* ヘッダーの高さ分 */
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* テキスト中央配置 */
+.hero__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+}
+
+.hero__content h2 {
+  font-size: 32px;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.hero__content p {
+  margin-bottom: 24px;
+}
+
+/* ボタン */
+.hero__btn {
+  background: white;
+  color: black;
+  padding: 10px 24px;
+  border-radius: 30px;
+  display: inline-block;
+  font-size: 14px;
+}
+
+/* セクション */
+.mood {
+  padding: 80px 0;
+}
+
+/* タイトル */
+.mood h2 {
+  margin-left: 40px;
+}
+
+/* 横スクロール */
+.cards-scroll {
+  display: flex;
+  gap: 20px;
+
+  overflow-x: auto;              /* 横スクロール */
+  scroll-snap-type: x mandatory;/* カルーセル感 */
+
+  padding: 30px 40px;
+}
+
+/* スクロールバー消す */
+.cards-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* カード */
+.card {
+  flex: 0 0 auto;               /* 縮まない */
+  width: 260px;
+  height: 310px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+
+  scroll-snap-align: start;     /* ピタッと止まる */
+
+  transition: 0.3s;
+
+  cursor: pointer;
+}
+
+/* ホバーでちょい浮く */
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* 画像 */
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 文字 */
+.card p {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  color: white;
+  text-align: center;
+  font-size: 14px;
+
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.mood h2 {
+  text-align: center;        /* 中央寄せ */
+  color: #4E4545;            /* 色 */
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* 下線 */
+.mood h2::after {
+  content: "";
+  display: block;
+  width: 320px;              /* 線の長さ（調整OK） */
+  height: 1px;
+  background: #4E4545;
+  margin: 10px auto 0;       /* 中央に配置 */
+}
+
+/* 白い線 */
+.card p::after {
+  content: "";
+  display: block;
+
+  width: 100%;        /* ← これが超重要 */
+  height: 1px;
+  background: white;
+
+  margin-top: 4px;
+}
+
+/*　カードに付けるオーバーレイ */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.2);
+}
+
+/* セクション全体 */
+.about {
+  position: relative;
+  height: 500px;
+  margin-top: 80px;
+  overflow: hidden;
+}
+
+/* 背景画像 */
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 暗めオーバーレイ */
+.about::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* ← これで一気にオシャレ */
+  top: 0;
+  left: 0;
+}
+
+/* テキスト */
+.about-text {
+  position: absolute;
+  top: 55%;
+  left: 120px;
+  transform: translateY(-50%);
+  color: white;
+  max-width: 450px;
+  z-index: 1; /* ← これ忘れると文字消える */
+}
+
+/* ABOUTタイトル */
+.about-text h2 {
+  font-size: 36px;
+  letter-spacing: 5px;
+  margin-bottom: 30px;
+}
+
+/* 本文 */
+.about-text p {
+  line-height: 2.2;
+  font-size: 15px;
+}
+
+/* タイトル下に隙間 */
+.about-text h2 {
+  margin-bottom: 30px;
+}
+
+/* ここからNEWSセクション */
+.news {
+  padding: 100px 0;
+}
+
+/* 中央幅制御 */
+.news-inner {
+  width: 80%;
+  margin: 0 auto;
+}
+
+/* NEWS（小さい文字） */
+.news-sub {
+  color: #4E4545;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* お知らせタイトル */
+.news-title {
+  font-size: 24px;
+  color: #4E4545;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* 下線 */
+.news-title::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 1px;
+  background: #4E4545;
+  margin-top: 10px;
+}
+
+/* リスト */
+.news-list {
+  list-style: none;
+  padding: 0;
+}
+
+/* 各行 */
+.news-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 25px 0;
+  border-bottom: 1px solid #ddd;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* ホバーでちょい変化 */
+.news-item:hover {
+  opacity: 0.7;
+}
+
+/* 日付 */
+.date {
+  width: 120px;
+  color: #4E4545;
+}
+
+/* テキスト */
+.text {
+  flex: 1;
+  color: #4E4545;
+}
+
+/* 矢印 */
+.arrow {
+  margin-left: 20px;
+  color: #4E4545;
+}
+
+/* フッター */
+.footer {
+  background: #4E4545;
+  color: white;
+  padding: 80px 60px;
+}
+
+/* 上段 */
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 100px; 
+  margin-bottom: 50px;
+}
+
+
+
+/* ロゴ */
+.footer-logo {
+  font-size: 32px;
+  letter-spacing: 3px;
+  white-space: nowrap; 
+}
+
+/* 情報 */
+.footer-info p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-info span {
+  display: inline-block;
+  width: 80px;
+  opacity: 0.7;
+}
+
+.footer-info a {
+  position: relative;
+  color: white;
+}
+
+.footer-info a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px; /* ← 下げる */
+  width: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5); /* ← 薄く */
+  transition: 0.3s;
+}
+
+.footer-info a:hover::after {
+  width: 100%;
+}
+
+/* ナビ（下に中央） */
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+.footer-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.footer-nav a:hover {
+  opacity: 1;
+}
+
+/*飛ぶやつ*/
+.about {
+  scroll-margin-top: 80px;
+}
+
+.mood {
+  scroll-margin-top: 50px;
+}
+
+.news {
+  scroll-margin-top: 80px;
+}
+
+
+/*癒されたい*/
+/* ===== 結果ページ ===== */
+.result-page {
+  background: #f5f5f5;
+}
+
+/* 上部画像 */
+.result-hero {
+  position: relative;
+  margin-top: 80px;
+  height: 300px;
+}
+
+.result-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.result-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  letter-spacing: 4px;
+
+  z-index: 2;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== ポイント ===== */
+.point-section {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+/* 下線 */
+.point-section h2 {
+  margin-bottom: 60px;
+  font-size: 28px;
+  color: #4E4545;
+  position: relative;
+}
+
+.point-section h2::after {
+  content: "";
+  display: block;
+  width: 420px;
+  height: 1px;
+  background: #4E4545;
+  margin: 10px auto 0;
+
+  transform: scaleX(0);          /* 最初は縮んでる */
+  transform-origin: center;      /* 中央から伸びる */
+
+  animation: lineGrow 0.6s ease forwards; /* ←ここに移動！！ */
+}
+
+.result-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 1;
+}
+
+@keyframes lineGrow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.point-cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.point-card {
+  width: 320px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px; 
+  transition: all 0.3s ease;
+}
+
+
+.point-card:hover {
+  transform: translateY(-10px) scale(1.02); /* 少し上＋拡大 */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* 影強く */
+}
+
+/* 画像 */
+.point-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.point-card:hover img {
+  transform: scale(1.05);
+}
+
+/* タイトル */
+.point-card h3 {
+  font-size: 18px;
+  color: #4E4545;
+  text-align: center;
+  margin: 20px 0 10px;
+  line-height: 1.6;
+}
+
+/* 説明文 */
+.point-card p {
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+  line-height: 1.8;
+  padding: 0 20px 25px;
+
+  flex-grow: 1;
+}
+
+/* ===== スポット ===== */
+.spot-card {
+  display: flex;
+  align-items: flex-start; /* ← ここが超重要 */
+  justify-content: space-between;
+
+  width: 80%;
+  margin: 60px auto;
+  padding: 48px;
+
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+
+  opacity: 0;
+  transform: translateX(-40px); 
+  transition: all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* 逆方向 */
+.spot-card.reverse {
+  transform: translateX(60px); /* 右から */
+}
+
+.spot-card.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.spot-text {
+  width: 45%;
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  align-items: center;   /* これはOK */
+
+}
+
+.spot-card img {
+  width: 45%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.spot-text h3 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #4E4545;   /* ← 色戻す（重要） */
+  margin-bottom: 10px;
+
+  display: inline-block;
+  letter-spacing: 3px;
+}
+
+/* 線の基本 */
+.spot-text h3::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #4E4545;
+  margin: 6px auto 0;
+
+  width: 100%;
+
+}
+
+/* 説明文 */
+.spot-text p {
+  font-size: 16px;
+  color: #666;           /* ← 黒防止 */
+  line-height: 1.8;
+  letter-spacing: 1px;
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: center;
+  max-width: 280px; /* 少し狭くすると読みやすい */
+}
+
+/* ===== TOPボタン ===== */
+.back-top {
+  text-align: center;
+  padding-bottom: 100px;
+  padding: 60px 0 100px;
+}
+
+.back-top a {
+  display: inline-block;
+  padding: 16px 64px;
+  border-radius: 999px;
+  background: white;
+  color: #4E4545;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+
+  letter-spacing: 2px;
+
+  border: 2px solid #4E4545;
+}
+
+.back-top a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  border-color: #4E4545; /* ← 念のため固定 */
+}
+
+/* =====================
+   スマホ対応：ヘッダー・フッター
+===================== */
+@media screen and (max-width: 959px) {
+
+  .header {
+    height: 70px;
+    padding: 0 20px;
+  }
+
+  .title {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .hamburger {
+    display: block;
+    width: 36px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    position: relative;
+    z-index: 2001;
+    cursor: pointer;
+  }
+
+  .hamburger span {
+    width: 100%;
+    height: 1px;
+    background-color: #4E4545;
+    display: block;
+    transition: 0.3s;
+    transform-origin: center;
+  }
+
+  .hamburger span:nth-child(2) {
+    margin: 9px 0;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+
+    html,
+    body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+  
+    .nav {
+      display: block;
+      position: fixed;
+      top: 70px;
+      left: 0;
+  
+      width: 100%;
+      height: calc(100vh - 70px);
+  
+      background: rgba(255, 255, 255, 0.96);
+      z-index: 2000;
+  
+      transform: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+  
+      transition: 0.3s;
+    }
+  
+    .nav.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+  .menu-group {
+    display: block;
+    text-align: center;
+    padding-top: 70px;
+  }
+
+  .menu-item {
+    margin-bottom: 32px;
+  }
+
+  .menu-item a {
+    font-size: 18px;
+    color: #4E4545;
+  }
+
+  .footer {
+    height: auto;
+    display: block;
+    padding: 45px 28px;
+  }
+
+  .footer-top {
+    display: block;
+    margin-bottom: 35px;
+  }
+
+  .footer-logo {
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin-bottom: 32px;
+  }
+
+  .footer-info p {
+    display: block;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+  }
+
+  .footer-info span {
+    display: block;
+    width: auto;
+    font-size: 12px;
+    margin-bottom: 4px;
+    opacity: 0.55;
+  }
+
+  .footer-info a::after {
+    width: 100%;
+    opacity: 0.5;
+  }
+
+  .footer-nav {
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 28px;
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .footer-nav li {
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .footer-nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 0;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: white;
+  }
+
+  .footer-nav a::after {
+    content: "→";
+    font-size: 16px;
+    opacity: 0.7;
+    transition: 0.3s;
+  }
+
+  .footer-nav a:active::after {
+    transform: translateX(4px);
+  }
+
+  .result-hero {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: 70px;
+    height: 420px;
+  }
+
+  .result-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+}
+
+@media screen and (max-width: 959px) {
+
+  .spot-card {
+    width: calc(100% - 40px);
+    padding: 28px 20px;
+  }
+
+}
+
+@media screen and (max-width: 959px) {
+
+  .result-message {
+    width: 90%;
+    text-align: center;
+    letter-spacing: normal;
+  }
+
+  .result-message p {
+    white-space: nowrap;
+  }
+
+  .result-message p:first-child {
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .result-message p:last-child {
+    font-size: 17px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    opacity: 0.95;
+  }
+
+}
+
+@media screen and (max-width: 959px) {
+
+  .point-section {
+    padding: 70px 24px;
+  }
+
+  .point-section h2 {
+    font-size: 22px;
+    line-height: 1.7;
+    margin-bottom: 45px;
+  }
+
+  .point-section h2::after {
+    width: 85%;
+    max-width: 420px;
+  }
+}
+
+@media screen and (max-width: 959px) {
+
+  .point-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .point-card {
+    width: 88%;
+    max-width: 360px;
+    border-radius: 22px;
+  }
+
+  .point-card img {
+    height: 210px;
+  }
+
+  .point-card h3 {
+    font-size: 20px;
+    margin: 22px 20px 12px;
+    line-height: 1.6;
+  }
+
+  .point-card p {
+    font-size: 14px;
+    line-height: 1.9;
+    padding: 0 28px 28px;
+  }
+
+}
+
+@media screen and (max-width: 959px) {
+
+  .spot-card,
+  .spot-card.reverse {
+    display: flex;
+    flex-direction: column-reverse;
+    width: 88%;
+    padding: 0;
+    margin: 45px auto;
+    border-radius: 28px;
+    overflow: hidden;
+  }
+
+  .spot-card.reverse {
+    flex-direction: column;
+  }
+
+  .spot-card img {
+    width: 100%;
+    height: 230px;
+    border-radius: 0;
+  }
+
+  .spot-text {
+    width: 100%;
+    min-height: auto;
+    padding: 32px 24px 36px;
+  }
+
+  .spot-text h3 {
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .spot-text h3::after {
+    margin-top: 8px;
+  }
+
+  .spot-text p {
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 18px;
+    max-width: 100%;
+  }
+
+}
+

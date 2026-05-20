@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>KIMOCHI TRIP</title>
+  <link rel="stylesheet" href="css/top.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="title">KIMOCHI TRIP</h1>
+    
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    
+      <nav class="nav" id="nav">
+        <ul class="menu-group">
+          <li class="menu-item"><a href="#top">TOP</a></li>
+          <li class="menu-item"><a href="#mood">きょうのあなたの気持ち</a></li>
+          <li class="menu-item"><a href="#about">ABOUT</a></li>
+          <li class="menu-item"><a href="#news">お知らせ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div id="top" class="hero">
+      <img src="images/topsamune.png" alt="富士山" class="hero-img">  
+      <div class="hero__content">
+        <h2>感情から、行先を。</h2>
+        <p>あなたの今の気持ちは？</p>
+        <a href="#mood" class="hero__btn">気持ちを選択する →</a>
+      </div>
+    </div>
+    </main>
+
+    <section id="mood" class="mood">
+      <h2>きょうのあなたの気持ちは？</h2>
+    
+      <div class="cards-scroll">
+    
+        <a href="kibunwoagetai.html" class="card">
+          <img src="images/mood_kibunwoagetai.png" alt="気分を上げたい">
+          <p>気分を上げたい</p>
+        </a>
+    
+        <a href="iyasaretai.html" class="card">
+          <img src="images/mood_iyasaretai.png" alt="癒されたい">
+          <p>癒されたい</p>
+        </a>
+    
+        <a href="tanosimitai.html" class="card">
+          <img src="images/mood_tanosimitai.png" alt="楽しみたい">
+          <p>楽しみたい</p>
+        </a>
+    
+        <a href="kokorowougokasitai.html" class="card">
+          <img src="images/mood_kokorowougokasitai.png" alt="心を動かしたい">
+          <p>心を動かしたい</p>
+        </a>
+    
+        <a href="hitoridesugositai.html" class="card">
+          <img src="images/mood_hitoridesugositai.png" alt="一人で過ごしたい">
+          <p>一人で過ごしたい</p>
+        </a>
+    
+        <a href="atarasiihakkenngasitai.html" class="card">
+          <img src="images/mood_atarasiihakkengasitai.png" alt="新しい発見がしたい">
+          <p>新しい発見がしたい</p>
+        </a>
+    
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <img src="images/ABOUT_tokyo.png" alt="東京夜景" class="about-img">
+    
+      <div class="about-text">
+        <h2 class="fade">ABOUT</h2>
+        <p class="fade delay1">
+          KIMOCHI TRIP は、<br>
+          感情から旅先を選ぶ観光WEBサイトです。<br>
+        </p>
+        <p class="fade delay2">
+          今の気分を選ぶだけで、<br>
+          あなたに合ったおすすめ場所を提案します。<br>
+        </p>
+        <p class="fade delay3">
+          検索や比較をしなくても、<br>
+          自分らしい旅に出会える体験を提供します。
+        </p>
+      </div>
+    </section>
+
+    <section id="news" class="news">
+      <div class="news-inner">
+    
+        <p class="news-sub">NEWS</p>
+        <h2 class="news-title">お知らせ</h2>
+    
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="date">2.23 MON</span>
+            <span class="text">サイトの更新内容について</span>
+            <span class="arrow">→</span>
+          </li>
+    
+          <li class="news-item">
+            <span class="date">2.10 THU</span>
+            <span class="text">【お知らせ】サイトメンテナンス</span>
+            <span class="arrow">→</span>
+          </li>
+    
+          <li class="news-item">
+            <span class="date">2.1 SUN</span>
+            <span class="text">KIMOCHI TRIP 観光WEBサイト公開</span>
+            <span class="arrow">→</span>
+          </li>
+        </ul>
+    
+      </div>
+    </section>
+
+    <footer class="footer">
+
+      <div class="footer-top">
+        <h2 class="footer-logo">KIMOCHI TRIP</h2>
+    
+        <div class="footer-info">
+          <p><span>Tel</span> 000-0000-0000</p>
+          <p><span>Mail</span> <a href="contact.html">メールでのお問い合わせ</a></p>
+          <p><span>Address</span> 〒069-0813 北海道江別市野幌町</p>
+        </div>
+      </div>
+    
+      <ul class="footer-nav">
+          <li><a href="#top">TOP</a></li>
+          <li><a href="#mood">あなたのきょうの気持ち</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#news">お知らせ</a></li>
+      </ul>
+    
+    </footer>
+  </div>
+  <script>
+    history.scrollRestoration = "manual";
+  
+    window.onload = function() {
+      window.scrollTo(0, 0);
+    };
+  
+    const fades = document.querySelectorAll('.fade');
+  
+    window.addEventListener('scroll', () => {
+      fades.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('show');
+        }
+      });
+    });
+  
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    const navLinks = document.querySelectorAll('.menu-item a');
+  
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+  
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

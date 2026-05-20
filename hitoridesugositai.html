@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>KIMOCHI TRIP</title>
+  <link rel="stylesheet" href="css/hitoridesugositai.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="title">KIMOCHI TRIP</h1>
+    
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    
+      <nav class="nav" id="nav">
+        <ul class="menu-group">
+          <li class="menu-item"><a href="index.html#top">TOP</a></li>
+          <li class="menu-item"><a href="index.html#mood">きょうのあなたの気持ち</a></li>
+          <li class="menu-item"><a href="index.html#about">ABOUT</a></li>
+          <li class="menu-item"><a href="index.html#news">お知らせ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="result-page">
+
+      <!-- KV -->
+      <section class="result-hero">
+        <img src="images/kasumisou (2).png" alt="カスミソウ">
+        <div class="result-message">
+          <p>「一人で過ごしたい」を選んだあなたへ</p>
+          <p>この旅先をご案内します。</p>
+        </div>
+      </section>
+    
+      <!-- ポイント -->
+      <section class="point-section">
+        <h2>選ばれた旅先のおすすめポイント</h2>
+    
+        <div class="point-cards">
+          <div class="point-card">
+            <img src="images/sizukanajikan.png" alt="">
+            <h3>静かに考える時間</h3>
+            <p>落ち着いた空間で、<br>自分と向き合えるひと時。</p>
+          </div>
+    
+          <div class="point-card">
+            <img src="images/nanimosinaizeitaku.png" alt="">
+            <h3>何もしない贅沢</h3>
+            <p>読書や景色をた眺めながら、<br> ゆったり流れる時間を楽しめる。</p>
+          </div>
+        </div>
+      </section>
+    
+      <!-- スポット -->
+      <section class="spot-section">
+    
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>香川県　直島</h3>
+            <p>自然とアートが融合した、<br>瀬戸内海の静かな島<br>自分のペースで歩く時間そのものが<br>特別な体験になることでしょう。</p>
+          </div>
+          <img src="images/tyokujima.png" alt="">
+        </div>
+        
+        <div class="spot-card reverse">
+          <img src="images/kanazawa21.png" alt="">
+          <div class="spot-text">
+            <h3>石川県　金沢21世紀美術館</h3>
+            <p>開放的な空間で現代アートを自由に<br>楽しめる美術館。<br>考えながら過ごす静かな時間が<br>心を整えてくれることでしょう。</p>
+          </div>
+        </div>
+        
+        <div class="spot-card">
+          <div class="spot-text">
+            <h3>東京都　代官山蔦屋書店</h3>
+            <p>本とカフェが融合した<br>落ち着いた大人の空間。<br>誰にもせかされない時間が、<br>自分だけの余白を<br>作ってくれることでしょう。</p>
+          </div>
+          <img src="images/tutayasyoten.png" alt="">
+        </div>
+
+      </section>
+
+      <!-- TOPボタン -->
+      <div class="back-top">
+        <a href="index.html">TOP →</a>
+      </div>
+    
+    </main>
+
+    <footer class="footer">
+
+      <div class="footer-top">
+        <h2 class="footer-logo">KIMOCHI TRIP</h2>
+    
+        <div class="footer-info">
+          <p><span>Tel</span> 000-0000-0000</p>
+          <p><span>Mail</span> <a href="contact.html">メールでのお問い合わせ</a></p>
+          <p><span>Address</span> 〒069-0813 北海道江別市野幌町</p>
+        </div>
+      </div>
+    
+      <ul class="footer-nav">
+        <li><a href="index.html#top">TOP</a></li>
+        <li><a href="index.html#mood">あなたのきょうの気持ち</a></li>
+        <li><a href="index.html#about">ABOUT</a></li>
+        <li><a href="index.html#news">お知らせ</a></li>
+      </ul>
+    
+    </footer>
+
+    <script>
+      history.scrollRestoration = "manual";
+    
+      if (!location.hash) {
+        window.scrollTo(0, 0);
+      }
+    
+      const spots = document.querySelectorAll('.spot-card');
+    
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+          }
+        });
+      });
+    
+      spots.forEach(spot => {
+        observer.observe(spot);
+      });
+    
+      /* ハンバーガーメニュー */
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+      const navLinks = document.querySelectorAll('.menu-item a');
+    
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+    
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+    
+    </script>
+
+</body>
+</html>

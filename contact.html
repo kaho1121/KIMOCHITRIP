@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>KIMOCHI TRIP</title>
+  <link rel="stylesheet" href="css/contact.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1 class="title">KIMOCHI TRIP</h1>
+    
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    
+      <nav class="nav" id="nav">
+        <ul class="menu-group">
+          <li class="menu-item"><a href="index.html#top">TOP</a></li>
+          <li class="menu-item"><a href="index.html#mood">きょうのあなたの気持ち</a></li>
+          <li class="menu-item"><a href="index.html#about">ABOUT</a></li>
+          <li class="menu-item"><a href="index.html#news">お知らせ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="result-page">
+
+      <!-- KV -->
+      <section class="result-hero">
+        <img src="images/CONTACT.png" alt="チューリップ">
+        <div class="result-message">
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="contact-inner">
+      
+          <p class="contact-sub">CONTACT</p>
+          <h2 class="contact-title">お問い合わせ</h2>
+          
+          <form class="contact-form">
+  
+            <div class="form-group">
+              <label>名前</label>
+              <input type="text">
+            </div>
+          
+            <div class="form-group">
+              <label>メール</label>
+              <input type="email">
+            </div>
+          
+            <div class="form-group">
+              <label>お問い合わせ内容</label>
+              <textarea></textarea>
+            </div>
+          
+            <!-- ここ重要 -->
+            <div class="contact-btn">
+              <button type="submit">この内容で送信→</button>
+            </div>
+          
+          </form>
+
+        </div>
+      </section>
+    
+    </main>
+
+    <footer class="footer">
+
+      <div class="footer-top">
+        <h2 class="footer-logo">KIMOCHI TRIP</h2>
+    
+        <div class="footer-info">
+          <p><span>Tel</span> 000-0000-0000</p>
+          <p><span>Mail</span> <a href="contact.html">メールでのお問い合わせ</a></p>
+          <p><span>Address</span> 〒069-0813 北海道江別市野幌町</p>
+        </div>
+      </div>
+    
+      <ul class="footer-nav">
+        <li><a href="index.html#top">TOP</a></li>
+        <li><a href="index.html#mood">あなたのきょうの気持ち</a></li>
+        <li><a href="index.html#about">ABOUT</a></li>
+        <li><a href="index.html#news">お知らせ</a></li>
+      </ul>
+    
+    </footer>
+
+    <script>
+      history.scrollRestoration = "manual";
+    
+      if (!location.hash) {
+        window.scrollTo(0, 0);
+      }
+    
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+      const navLinks = document.querySelectorAll('.menu-item a');
+    
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+    
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+    </script>
+
+</body>
+</html>
